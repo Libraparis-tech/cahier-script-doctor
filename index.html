@@ -3,136 +3,213 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Checklist en 42 points</title>
+<title>Le cahier interactif</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Caveat:wght@700&family=Courier+Prime:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-/* VOICE: un aîné en salle d'écriture, franc et chaleureux, jamais scolaire.
-   IDEA: la feuille de lecture du script doctor : on coche au stylo rouge, le score se fait tout seul.
-   PICTURE: la jauge du score (42 crans aux couleurs de la bande de révision) + les coches rouges dessinées.
-   COLOUR and TYPE: nuit #0b0b0b, papier #F3F0E8, rouge stylo #E0344B ; Instrument Serif italique, Archivo, Caveat pour la main.
-   LAYOUT: en-tête nuit avec jauge collante, puis 5 sections en fiches, puis le plan de réécriture généré. */
-:root{color-scheme:light dark;--bg:light-dark(#F3F0E8,#14110f);--card:light-dark(#fff,#1f1b18);--ink:light-dark(#151515,#F3F0E8);--mut:light-dark(#6b655a,#A59E92);--rule:light-dark(#E4DDD0,#3a332c);--red:#E0344B;--night:#0b0b0b}
+/* VOICE: un aîné en salle d'écriture, franc et chaleureux.
+   IDEA: le cahier de travail du script doctor : on coche au stylo rouge, on remplit ses fiches.
+   PICTURE: la jauge des 42 crans aux couleurs de la bande de révision + les coches rouges dessinées.
+   COLOUR and TYPE: nuit #0b0b0b, papier #F3F0E8, rouge #E0344B ; Instrument Serif, Archivo, Caveat.
+   LAYOUT: en-tête nuit, onglets collants, puis la vue choisie (checklist, tests, fiches). */
+:root{color-scheme:light dark;--bg:light-dark(#F3F0E8,#14110f);--card:light-dark(#fff,#1f1b18);--ink:light-dark(#151515,#F3F0E8);--mut:light-dark(#6b655a,#A59E92);--rule:light-dark(#E4DDD0,#3a332c);--field:light-dark(#FBFAF6,#171412);--red:#E0344B;--night:#0b0b0b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 .rev{height:6px;background:linear-gradient(to right,#FFFFFF 0 11.11%,#BFD7F2 0 22.22%,#F6C6D3 0 33.33%,#F7E98E 0 44.44%,#BFE3B4 0 55.55%,#E4B95B 0 66.66%,#E8D9B5 0 77.77%,#F4A98C 0 88.88%,#C9374A 0)}
-header{background:radial-gradient(ellipse at 60% 30%,#2b2622,var(--night) 75%);color:#F3F0E8;padding:28px max(5vw,16px) 22px}
+header{background:radial-gradient(ellipse at 60% 30%,#2b2622,var(--night) 75%);color:#F3F0E8;padding:24px max(5vw,16px) 18px}
 .brand{font:700 13px/1 'Courier Prime',monospace;color:#A59E92}
-h1{font:italic 400 clamp(40px,7vw,64px)/1 'Instrument Serif',serif;margin:14px 0 8px;text-wrap:balance}
+h1{font:italic 400 clamp(38px,7vw,60px)/1 'Instrument Serif',serif;margin:12px 0 6px;text-wrap:balance}
 h1 em{color:var(--red)}
-.lede{margin:0;color:#CFC8BB;max-width:60ch}
-.bar{position:sticky;top:0;z-index:5;background:var(--night);color:#F3F0E8;padding:12px max(5vw,16px) 14px;border-bottom:1px solid #2a2420}
+.lede{margin:0;color:#CFC8BB;max-width:62ch}
+nav{position:sticky;top:0;z-index:6;background:var(--night);display:flex;gap:4px;padding:8px max(5vw,12px) 0;overflow-x:auto}
+nav a{flex:none;color:#CFC8BB;text-decoration:none;font:600 15px/1 Archivo;padding:12px 14px 13px;border-radius:8px 8px 0 0;min-height:44px;display:flex;align-items:center}
+nav a.on{background:var(--bg);color:var(--ink)}
+.bar{position:sticky;top:52px;z-index:5;background:var(--night);color:#F3F0E8;padding:10px max(5vw,16px) 12px;border-bottom:1px solid #2a2420}
 .score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.big{font:italic 400 clamp(44px,8vw,60px)/1 'Instrument Serif',serif;color:var(--red);transition:transform .25s}
-.big.pop{transform:scale(1.18)}
-.big small{font-size:.5em;color:#A59E92}
-.verdict{font:700 26px/1.1 Caveat,cursive;color:#F7E98E}
-.gauge{display:grid;grid-template-columns:repeat(42,minmax(0,1fr));gap:2px;margin-top:10px;height:12px}
-.gauge i{background:#2c2622;border-radius:2px;transition:background .3s}
-.gauge i.on{background:var(--c)}
+.big{font:italic 400 clamp(40px,8vw,56px)/1 'Instrument Serif',serif;color:var(--red);transition:transform .25s}
+.big.pop{transform:scale(1.18)}.big small{font-size:.5em;color:#A59E92}
+.verdict{font:700 25px/1.1 Caveat,cursive;color:#F7E98E}
+.gauge{display:grid;grid-template-columns:repeat(42,minmax(0,1fr));gap:2px;margin-top:8px;height:11px}
+.gauge i{background:#2c2622;border-radius:2px;transition:background .3s}.gauge i.on{background:var(--c)}
 main{max-width:860px;margin:0 auto;padding:8px max(4vw,14px) 40px}
-.sec{background:var(--card);border:1px solid var(--rule);border-radius:10px;margin-top:22px;overflow:hidden}
+.view{display:none}.view.on{display:block}
+.sec{background:var(--card);border:1px solid var(--rule);border-radius:10px;margin-top:20px;overflow:hidden}
 .sh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--rule)}
-.sh h2{margin:0;font:italic 400 28px/1.1 'Instrument Serif',serif}
+.sh h2{margin:0;font:italic 400 27px/1.1 'Instrument Serif',serif}
 .sh b{font:700 16px/1 Archivo;color:var(--red);white-space:nowrap}
 .it{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:12px 16px;border:0;border-top:1px solid var(--rule);width:100%;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer;min-height:56px}
 .sec .it:first-of-type{border-top:0}
-.it:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.it:focus-visible,nav a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 .box{width:30px;height:30px;border:2px solid var(--ink);border-radius:4px;position:relative;justify-self:center}
 .box svg{position:absolute;left:-6px;top:-10px;width:44px;height:44px;overflow:visible}
 .box path{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .28s ease-out}
 .it[aria-pressed=true] .box path{stroke-dashoffset:0}
-.t{font-weight:600;line-height:1.3}
-.s{display:block;font-weight:400;font-size:14px;color:var(--mut);margin-top:2px}
+.t{font-weight:600;line-height:1.3}.s{display:block;font-weight:400;font-size:14px;color:var(--mut);margin-top:2px}
 .e{font:700 12px/1 'Courier Prime',monospace;color:var(--mut);margin-left:6px}
-.plan{margin-top:30px;background:var(--night);color:#F3F0E8;border-radius:10px;padding:22px 18px}
-.plan h2{margin:0 0 4px;font:italic 400 34px/1.1 'Instrument Serif',serif}
-.plan h2 em{color:var(--red)}
-.plan p{margin:0 0 14px;color:#CFC8BB}
-.plan ol{margin:0;padding-left:22px}
-.plan li{margin:8px 0}
-.plan li span{display:block;font:700 20px/1.1 Caveat,cursive;color:#F7E98E}
-.empty{font:700 26px/1.2 Caveat,cursive;color:#BFE3B4}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hint{padding:10px 16px 14px;font:700 21px/1.2 Caveat,cursive;color:var(--red);border-top:1px solid var(--rule)}
+.hint.ok{color:#2e8b57}
+.dark{margin-top:26px;background:var(--night);color:#F3F0E8;border-radius:10px;padding:22px 18px}
+.dark h2{margin:0 0 4px;font:italic 400 32px/1.1 'Instrument Serif',serif}.dark h2 em{color:var(--red)}
+.dark p{margin:0 0 12px;color:#CFC8BB}
+.dark ol{margin:0;padding-left:22px}.dark li{margin:8px 0}
+.dark li span{display:block;font:700 20px/1.1 Caveat,cursive;color:#F7E98E}
+.empty{font:700 25px/1.2 Caveat,cursive;color:#BFE3B4}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 button.b{min-height:44px;padding:0 18px;border-radius:8px;border:2px solid currentColor;background:none;color:inherit;font:600 16px Archivo;cursor:pointer}
 button.b.r{background:var(--red);border-color:var(--red);color:#fff}
-.confirm{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;color:#F7E98E}
-.confirm.on{display:flex}
+.confirm{display:none;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;color:#F7E98E}.confirm.on{display:flex}
+.sub{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.sub button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:none;color:var(--ink);font:600 15px Archivo;cursor:pointer}
+.sub button.on{background:var(--ink);color:var(--bg)}
+.sheet{background:var(--card);border:1px solid var(--rule);border-radius:10px;margin-top:16px;padding:16px}
+.sheet h2{margin:0;font:italic 400 30px/1.1 'Instrument Serif',serif}
+.sheet .intro{margin:4px 0 12px;color:var(--mut);font-size:15px}
+.f{display:block;margin-top:12px}
+.f b{display:block;font-weight:600;font-size:15px}.f b small{font-weight:400;color:var(--mut);margin-left:6px}
+.f input,.f textarea,.f select{width:100%;margin-top:5px;font:16px/1.4 Archivo;color:var(--ink);background:var(--field);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;min-height:44px}
+.f textarea{min-height:88px;resize:vertical}
+.chars{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.scene{border-top:1px solid var(--rule);margin-top:14px;padding-top:6px}
+.scene h3{margin:8px 0 0;font:700 13px/1 'Courier Prime',monospace;color:var(--mut)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0 10px}
+.seq h3{margin:16px 0 0;font:italic 400 22px/1.1 'Instrument Serif',serif}.seq h3 i{font-style:normal;color:var(--red);margin-right:8px}
+.seq p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.saved{font:700 13px/1 'Courier Prime',monospace;color:var(--mut);margin-left:auto;align-self:center}
 .note{font-size:13px;color:var(--mut);margin-top:22px}
+.gate{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 30%,#2b2622,var(--night) 70%);color:#F3F0E8;display:none;align-items:center;justify-content:center;padding:20px}
+.gate.on{display:flex}
+.gate form{max-width:420px;width:100%}
+.gate h2{font:italic 400 44px/1 'Instrument Serif',serif;margin:10px 0}.gate h2 em{color:var(--red)}
+.gate p{color:#CFC8BB}
+.gate input{width:100%;min-height:52px;font:700 22px/1 'Courier Prime',monospace;letter-spacing:.15em;text-transform:uppercase;padding:0 14px;border-radius:8px;border:2px solid #A59E92;background:#151210;color:#F3F0E8}
+.gate .err{color:#F6C6D3;min-height:1.4em;margin-top:8px}
 @media (prefers-reduced-motion:reduce){.box path,.big,.gauge i{transition:none}}
 </style>
 </head>
 <body>
+<div class="gate" id="gate"><form id="gf" autocomplete="off">
+  <div class="brand">Script Doctor Toolkit</div>
+  <h2>Ton <em>cahier</em> interactif</h2>
+  <p>Entre le code d'accès imprimé page 6 de ton guide PDF « Les 7 erreurs du premier script TV ».</p>
+  <input id="code" aria-label="Code d'accès" placeholder="CODE" autocapitalize="characters" spellcheck="false">
+  <div class="err" id="gerr" aria-live="polite"></div>
+  <div class="tools"><button class="b r" type="submit">Ouvrir mon cahier</button></div>
+</form></div>
 <div class="rev"></div>
 <header>
   <div class="brand">Script Doctor Toolkit · le cahier interactif du guide</div>
-  <h1>Checklist en <em>42 points</em></h1>
-  <p class="lede">Touche chaque point que ton pilote remplit déjà. Sois sévère : un point à moitié rempli ne compte pas. Ton score, ton verdict et ton plan de réécriture se font tout seuls, et tes réponses restent sur cet appareil.</p>
+  <h1>Ton cahier de <em>réécriture</em></h1>
+  <p class="lede">Coche, remplis, recommence : tout se calcule et s'enregistre tout seul, sur cet appareil. Le guide PDF t'explique chaque point ; ici, tu travailles.</p>
 </header>
-<div class="bar" aria-live="polite">
-  <div class="score"><span class="big" id="tot">0<small> / 42</small></span><span class="verdict" id="ver">Premier jet : le guide est ta feuille de route</span></div>
-  <div class="gauge" id="gauge" aria-hidden="true"></div>
-</div>
-<main>
-  <div id="secs"></div>
-  <section class="plan">
-    <h2>Ton plan de <em>réécriture</em></h2>
-    <p>Les points non cochés, en commençant par ta section la plus faible. Corrige-les un par un.</p>
-    <div id="plan"></div>
-    <div class="tools">
-      <button class="b r" id="copy" type="button">Copier mon plan</button>
-      <button class="b" id="reset" type="button">Tout effacer</button>
-    </div>
-    <div class="confirm" id="conf"><span>Effacer toutes tes réponses ?</span><button class="b" id="yes" type="button">Oui, effacer</button><button class="b" id="no" type="button">Annuler</button></div>
-  </section>
-  <p class="note">Compagnon interactif du guide PDF « Les 7 erreurs du premier script TV ». Fonctionne sur iPad, téléphone et ordinateur, dans n'importe quel navigateur.</p>
-</main>
+<nav aria-label="Parties du cahier"><a href="#checklist" data-v="checklist">Checklist 42 points</a><a href="#tests" data-v="tests">Tests des 7 erreurs</a><a href="#fiches" data-v="fiches">Fiches de travail</a></nav>
+
+<section class="view" id="v-checklist">
+  <div class="bar" aria-live="polite">
+    <div class="score"><span class="big" id="tot">0<small> / 42</small></span><span class="verdict" id="ver"></span></div>
+    <div class="gauge" id="gauge" aria-hidden="true"></div>
+  </div>
+  <main>
+    <div id="secs"></div>
+    <section class="dark">
+      <h2>Ton plan de <em>réécriture</em></h2>
+      <p>Les points non cochés, en commençant par ta section la plus faible. Corrige-les un par un.</p>
+      <div id="plan"></div>
+      <div class="tools"><button class="b r" id="copyPlan" type="button">Copier mon plan</button><button class="b" id="reset" type="button">Effacer la checklist</button></div>
+      <div class="confirm" id="conf"><span>Effacer toutes tes coches ?</span><button class="b" id="yes" type="button">Oui, effacer</button><button class="b" id="no" type="button">Annuler</button></div>
+    </section>
+  </main>
+</section>
+
+<section class="view" id="v-tests"><main>
+  <p class="note" style="margin-top:18px">Les 3 questions de fin de chaque erreur. Coche celles auxquelles tu réponds oui.</p>
+  <div id="testList"></div>
+</main></section>
+
+<section class="view" id="v-fiches"><main>
+  <div class="sub" id="fsub"><button type="button" data-f="perso" class="on">Personnage</button><button type="button" data-f="scenes">Grille de scène</button><button type="button" data-f="seq">Séquencier</button><button type="button" data-f="pitch">Pitch</button></div>
+  <div id="fiche"></div>
+</main></section>
+<main><p class="note">Compagnon interactif du guide PDF « Les 7 erreurs du premier script TV ». Tes réponses restent sur cet appareil et dans ce navigateur : utilise « Copier » pour les garder ailleurs.</p></main>
+
 <script>
 {
-const COL=['#BFD7F2','#F6C6D3','#F7E98E','#BFE3B4','#F4A98C'];
-const ERRP={1:7,2:9,3:11,4:13,5:15,6:17,7:19};
-const ERRT={1:'Le monde',2:'L’incident déclencheur',3:'Les personnages',4:'Les dialogues',5:'La structure',6:'Le tag',7:'La bible'};
 const CK=[
 {t:"Le monde",e:[1,1,1,1,1,1,1],i:[["Le monde est établi en moins de 5 pages","Le lecteur sait OÙ et QUAND avant la page 5"],["3 détails spécifiques ancrent l’univers dans l’acte 1","Des détails sensoriels ou comportementaux"],["Les règles du monde sont posées implicitement","Ce qui est possible / impossible dans ton univers"],["Le monde crée des contraintes dramatiques","Les règles limitent les options des personnages"],["Le monde change entre le début et la fin du pilote","Même subtilement : le monde du début n’est plus le même"],["Le décor est un personnage","L’environnement influence les émotions et les décisions"],["Le monde est cohérent avec le ton de la série","Pas de dissonance entre genre, univers et traitement"]]},
 {t:"Structure",e:[2,2,5,5,2,5,6,5],i:[["L’incident déclencheur arrive avant la page 15","Si rien ne s’est passé page 15, c’est trop tard"],["L’incident déclencheur est irréversible","Le protagoniste ne peut pas oublier ce qui s’est passé"],["Le pilote est structuré en 4 à 6 actes distincts","Chaque acte se termine sur une note de tension"],["Deux niveaux narratifs : l’épisode et la série","L’histoire de l’épisode se résout. Celle de la série commence."],["Le cold open accroche en moins de 3 minutes","Une promesse dramatique claire avant le générique"],["Le point de non-retour (milieu) est identifiable","Pages 20 à 25 : un changement de situation majeur"],["Le tag existe et pose une question de série","La dernière scène ouvre quelque chose de plus grand"],["Le rythme varie, ni trop lent ni trop dense","Alterne scènes d’action et scènes de respiration"]]},
 {t:"Personnages",e:[3,3,3,3,3,3,3,3,3,3],i:[["Le protagoniste est introduit en moins de 5 pages","On comprend immédiatement quelque chose d’essentiel"],["Chaque personnage principal a un désir ET un besoin","Le désir = ce qu’il veut. Le besoin = ce qui lui manque."],["Le protagoniste a une contradiction visible","Il agit contre ses propres valeurs dans au moins une scène"],["L’enjeu émotionnel personnel est posé dès le début","Pas seulement professionnel : un enjeu intime"],["Les personnages secondaires ont une fonction dramatique","Chaque personnage existe pour une raison"],["L’antagoniste (ou force antagoniste) est crédible","On comprend sa logique, même si on la désapprouve"],["Les personnages réagissent différemment à la même situation","Signe qu’ils sont individualisés"],["L’arc du protagoniste est amorcé dans le pilote","Un premier pas vers le changement, incomplet mais visible"],["Les relations entre personnages sont asymétriques","Les enjeux ne sont pas les mêmes pour les deux parties"],["Au moins un personnage surprend","La surprise est le signe d’une vraie profondeur"]]},
 {t:"Dialogues",e:[4,4,4,4,4,4,4,4],i:[["Aucune réplique n’expose directement l’histoire","Zéro « Comme tu le sais, nous travaillons ensemble depuis… »"],["Chaque personnage a une voix distinctive","Cache les noms : peut-on deviner qui parle ?"],["Les scènes de dialogue ont un sous-texte identifiable","Ce que les personnages disent / ce qu’ils veulent"],["Le premier échange de chaque scène est nécessaire","Teste en coupant les 2 premières répliques"],["Les dialogues font avancer l’action ou le caractère","Pas de dialogues « de remplissage »"],["Les silences et les actions sont utilisés comme dialogue","Ce qu’on ne dit pas compte autant"],["Le rythme des échanges varie selon les scènes","Scènes tendues = courtes. Scènes intimes = longues."],["Les répliques finales de scène ont du poids","La dernière réplique doit laisser une impression"]]},
 {t:"Bible & présentation",e:[7,7,7,7,7,7,7,7,7],i:[["La logline existe et tient en moins de 40 mots","Une phrase, un protagoniste, un enjeu, un obstacle"],["La logline révèle le genre et le ton de la série","On devine si c’est un thriller, une comédie, un drame"],["Chaque personnage principal a une fiche de 5 lignes","Nom, fonction, désir, peur, contradiction"],["L’arc de saison 1 est résumé en un paragraphe","Du point de départ au point d’arrivée, sans ambiguïté"],["Le pilote est formaté aux standards de l’industrie","Police Courier 12 pt, une page = une minute"],["La bible a un document court (4 pages) prêt à envoyer","Logline + univers + personnages + arc de saison"],["Les axes de série (saisons possibles) sont évoqués","Montre que tu as pensé au long terme"],["Le tone statement est inclus","2 à 3 lignes sur le ton, les références, l’intention émotionnelle"],["La bible se relit en 15 minutes","Donne-la à quelqu’un qui ne connaît pas ton projet"]]}];
-const KEY='sdt-checklist-v1';
+const ERR=[{"t": "Un monde sans définition claire", "s": "Le monde", "q": ["Après 5 pages, le lecteur sait-il où et quand se passe ton histoire ?", "Ta scène d’ouverture contient-elle un détail de lieu, un de comportement et un d’objet ?", "Une règle de ton monde limite-t-elle ce que tes personnages peuvent faire ?"]}, {"t": "Un incident déclencheur trop tardif ou trop mou", "s": "L’incident déclencheur", "q": ["Ton incident déclencheur arrive-t-il avant la page 15 ?", "Après cet événement, ton protagoniste est-il incapable de revenir en arrière ?", "Peux-tu le résumer en une phrase : « Après ça, X ne peut plus jamais… » ?"]}, {"t": "Des personnages sans contradiction", "s": "Les personnages", "q": ["Peux-tu écrire en une ligne le désir et le besoin de ton protagoniste, et sont-ils en tension ?", "Sa contradiction est-elle visible dès sa première scène ?", "Fait-il au moins une fois quelque chose qui surprend, mais qui lui ressemble ?"]}, {"t": "Des dialogues qui exposent au lieu de dramatiser", "s": "Les dialogues", "q": ["Tes personnages évitent-ils de se dire ce qu’ils savent déjà tous les deux ?", "Dans tes scènes clés, ce que chacun veut est-il différent de ce qu’il dit ?", "Chaque scène de dialogue entre-t-elle directement dans le conflit, sans échange de politesse ?"]}, {"t": "La structure film au lieu de la structure TV", "s": "La structure TV", "q": ["Ton pilote a-t-il une histoire d’épisode qui se résout ET une histoire de série qui commence ?", "Chaque fin d’acte se termine-t-elle sur une tension ou une révélation ?", "Après la résolution, reste-t-il une question que l’épisode ne peut pas régler ?"]}, {"t": "Pas d’ouverture de série : le tag manquant", "s": "Le tag", "q": ["Ta dernière scène pose-t-elle une question qui ne se résout pas en 45 minutes ?", "Peux-tu écrire ta question de série en une phrase ?", "Quelqu’un qui a lu ton pilote te pose-t-il des questions sur la suite ?"]}, {"t": "Une bible inexistante ou amateur", "s": "La bible", "q": ["As-tu une logline d’une phrase, 40 mots maximum ?", "Chaque personnage principal a-t-il une fiche avec son désir, sa peur et sa contradiction ?", "Ton arc de saison 1 tient-il en un paragraphe ?"]}];
+
+const ERRP={1:7,2:9,3:11,4:13,5:15,6:17,7:19};
+const COL=['#BFD7F2','#F6C6D3','#F7E98E','#BFE3B4','#F4A98C'];
+const CHAR=[["Nom du personnage",""],["Âge / statut social",""],["Rôle dans l’histoire",""],["Désir conscient","Ce qu’il pense vouloir"],["Besoin inconscient","Ce qui lui manque vraiment"],["Peur fondamentale",""],["Contradiction principale","Il croit X mais agit Y",1],["Force / compétence clé",""],["Défaut / angle mort",""],["Arc sur le pilote","Où il commence, où il arrive",1],["Arc sur la saison 1","Évolution sur 8 à 10 épisodes",1],["Citation de référence","Une réplique qui le définit"],["Références visuelles / acteur",""],["Rêve",""]];
+const SEQS=[["Cold open","p. 1-4","Une scène qui pose une promesse dramatique forte avant le générique."],["Monde ordinaire","p. 5-11","Établir le protagoniste dans son environnement. Montrer ce qu’il a à perdre."],["Incident déclencheur","p. 12-15","L’événement irréversible. La porte qui se ferme."],["Refus et réaction","p. 16-21","Le protagoniste essaie ses vieilles solutions. Ça ne fonctionne pas."],["Point de non-retour","p. 22-27","Le protagoniste s’engage dans la nouvelle direction. Plus de retour en arrière."],["Complications","p. 28-37","Les tentatives échouent ou créent de nouveaux problèmes. L’antagoniste se renforce."],["Climax du pilote","p. 38-42","Résolution de l’histoire de l’épisode, pas de la série."],["Tag / ouverture de série","p. 43-45","La scène qui prouve que tout ce qui précède n’était que le début."]];
+const FUNCS=["Exposition / introduction","Incident déclencheur","Complication","Confrontation","Révélation / twist","Résolution partielle","Tag / ouverture série","Climax","Scène d’ambiance","Transition"];
+const PITCH=[["Logline · 40 mots maximum","Quand [événement déclencheur], [protagoniste] doit [objectif] avant que [enjeu si échec]."],["Question de série","Au terme de la saison 1, on comprendra enfin…"],["Histoire d’épisode / histoire de série","Ce qui se résout dans le pilote · Ce qui commence avec le pilote"],["Arc de saison 1 · un paragraphe",""],["Tone statement · 2 à 3 lignes","Le ton, les références, l’intention émotionnelle."]];
+const KEY='sdt-cahier-v2',CODEH=1039446810;
+const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let st={};
-try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){st={}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const id=(s,k)=>s+'_'+k;
+let D={ck:{},ts:{},f:{},chars:1,scenes:16,ok:0};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)D=Object.assign(D,o);const v1=JSON.parse(localStorage.getItem('sdt-checklist-v1')||'null');if(v1&&!Object.keys(D.ck).length)D.ck=v1}catch(e){}
+let tmr;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const hash=s=>{let h=5381;for(const c of s)h=((h*33)^c.charCodeAt(0))>>>0;return h};
+/* code d'accès */
+const gate=$('#gate');if(!D.ok)gate.classList.add('on');
+$('#gf').addEventListener('submit',ev=>{ev.preventDefault();const v=$('#code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(hash(v)===CODEH){D.ok=1;save();gate.classList.remove('on')}else{$('#gerr').textContent='Code incorrect. Il est imprimé page 6 du guide, dans l’encadré « Ton cahier interactif ».'}});
+/* vues */
+function show(){const v=['checklist','tests','fiches'].includes(location.hash.slice(1))?location.hash.slice(1):'checklist';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v))}
+addEventListener('hashchange',show);show();
 const tick='<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 24 L18 34 L40 6"/></svg>';
-document.getElementById('secs').innerHTML=CK.map((s,si)=>`<section class="sec" style="--c:${COL[si]}"><div class="sh"><h2>${esc(s.t)}</h2><b id="sc${si}">0 / ${s.i.length}</b></div>${s.i.map((it,k)=>`<button class="it" type="button" data-id="${id(si,k)}" aria-pressed="false"><span class="box">${tick}</span><span><span class="t">${esc(it[0])}<span class="e">E${s.e[k]}</span></span><span class="s">${esc(it[1])}</span></span></button>`).join('')}</section>`).join('');
-const g=document.getElementById('gauge');
-g.innerHTML=CK.map((s,si)=>s.i.map(()=>`<i style="--c:${COL[si]}"></i>`).join('')).join('');
+const item=(key,t,s,tag)=>`<button class="it" type="button" data-k="${key}" aria-pressed="${D.ck[key]||D.ts[key]?'true':'false'}"><span class="box">${tick}</span><span><span class="t">${esc(t)}${tag?`<span class="e">${tag}</span>`:''}</span>${s?`<span class="s">${esc(s)}</span>`:''}</span></button>`;
+/* checklist */
+$('#secs').innerHTML=CK.map((s,si)=>`<section class="sec"><div class="sh"><h2>${esc(s.t)}</h2><b id="sc${si}"></b></div>${s.i.map((it,k)=>item(si+'_'+k,it[0],it[1],'E'+s.e[k])).join('')}</section>`).join('');
+const g=$('#gauge');g.innerHTML=CK.map((s,si)=>s.i.map(()=>`<i style="--c:${COL[si]}"></i>`).join('')).join('');
 const VERD=t=>t>=38?'Prêt pour un premier envoi':t>=30?'Encore du travail : cible tes sections faibles':t>=20?'Révision profonde nécessaire':'Premier jet : le guide est ta feuille de route';
 let last=-1;
-function render(){
-  let tot=0;const cells=g.children;let ci=0;
-  CK.forEach((s,si)=>{let n=0;s.i.forEach((_,k)=>{const on=!!st[id(si,k)];if(on)n++;cells[ci++].classList.toggle('on',on)});tot+=n;document.getElementById('sc'+si).textContent=n+' / '+s.i.length});
-  document.querySelectorAll('.it').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.id]?'true':'false'));
-  const T=document.getElementById('tot');T.firstChild.nodeValue=tot;
-  if(last>=0&&tot!==last){T.classList.add('pop');setTimeout(()=>T.classList.remove('pop'),220)}
-  last=tot;document.getElementById('ver').textContent=VERD(tot);
-  const order=CK.map((s,si)=>({si,r:s.i.filter((_,k)=>st[id(si,k)]).length/s.i.length})).sort((a,b)=>a.r-b.r);
-  const todo=[];order.forEach(o=>CK[o.si].i.forEach((it,k)=>{if(!st[id(o.si,k)])todo.push({s:CK[o.si].t,t:it[0],e:CK[o.si].e[k]})}));
-  document.getElementById('plan').innerHTML=todo.length?`<ol>${todo.map(x=>`<li>${esc(x.t)}<span>→ relis l’erreur ${x.e} (${esc(ERRT[x.e])}), page ${ERRP[x.e]} du guide</span></li>`).join('')}</ol>`:'<p class="empty">42 / 42. Ton pilote est prêt à partir. Relis la page 29 pour ton premier envoi.</p>';
-  return todo;
+function renderCk(){
+  let tot=0,ci=0;const cells=g.children;
+  CK.forEach((s,si)=>{let n=0;s.i.forEach((_,k)=>{const on=!!D.ck[si+'_'+k];if(on)n++;cells[ci++].classList.toggle('on',on)});tot+=n;$('#sc'+si).textContent=n+' / '+s.i.length});
+  const T=$('#tot');T.firstChild.nodeValue=tot;if(last>=0&&tot!==last){T.classList.add('pop');setTimeout(()=>T.classList.remove('pop'),220)}last=tot;$('#ver').textContent=VERD(tot);
+  const order=CK.map((s,si)=>({si,r:s.i.filter((_,k)=>D.ck[si+'_'+k]).length/s.i.length})).sort((a,b)=>a.r-b.r);
+  const todo=[];order.forEach(o=>CK[o.si].i.forEach((it,k)=>{if(!D.ck[o.si+'_'+k])todo.push({t:it[0],e:CK[o.si].e[k]})}));
+  $('#plan').innerHTML=todo.length?`<ol>${todo.map(x=>`<li>${esc(x.t)}<span>→ relis l’erreur ${x.e} (${esc(ERR[x.e-1].s)}), page ${ERRP[x.e]} du guide</span></li>`).join('')}</ol>`:'<p class="empty">42 / 42. Ton pilote est prêt à partir : relis la page 29 pour ton premier envoi.</p>';
+  return todo}
+$('#secs').addEventListener('click',ev=>{const b=ev.target.closest('.it');if(!b)return;const k=b.dataset.k;if(D.ck[k])delete D.ck[k];else D.ck[k]=1;b.setAttribute('aria-pressed',D.ck[k]?'true':'false');save();renderCk()});
+const copy=async(btn,txt,label)=>{try{await navigator.clipboard.writeText(txt);btn.textContent='Copié ✓'}catch(e){btn.textContent='Copie impossible ici'}setTimeout(()=>btn.textContent=label,1800)};
+$('#copyPlan').addEventListener('click',ev=>{const todo=renderCk();copy(ev.currentTarget,'Mon plan de réécriture (Script Doctor Toolkit)\n'+todo.map((x,i)=>`${i+1}. ${x.t} (erreur ${x.e}, page ${ERRP[x.e]})`).join('\n'),'Copier mon plan')});
+$('#reset').addEventListener('click',()=>$('#conf').classList.add('on'));$('#no').addEventListener('click',()=>$('#conf').classList.remove('on'));
+$('#yes').addEventListener('click',()=>{D.ck={};save();$('#conf').classList.remove('on');document.querySelectorAll('#secs .it').forEach(b=>b.setAttribute('aria-pressed','false'));renderCk()});
+renderCk();
+/* tests */
+function renderTests(){$("#testList").innerHTML=ERR.map((e,i)=>{const n=e.q.filter((_,k)=>D.ts[i+'_'+k]).length;return `<section class="sec"><div class="sh"><h2>${i+1}. ${esc(e.s)}</h2><b>${n} / 3</b></div>${e.q.map((q,k)=>item(i+'_'+k,q,'','')).join('')}<div class="hint${n===3?' ok':''}">${n===3?'Validé : cette erreur ne te concerne pas.':`À retravailler : relis l’erreur ${i+1}, page ${ERRP[i+1]} du guide.`}</div></section>`}).join('')}
+$("#testList").addEventListener('click',ev=>{const b=ev.target.closest('.it');if(!b)return;const k=b.dataset.k;if(D.ts[k])delete D.ts[k];else D.ts[k]=1;save();renderTests()});
+renderTests();
+/* fiches */
+let cur='perso',ch=0;
+const fv=k=>esc(D.f[k]||'');
+const fld=(k,l,h,tall,ph)=>`<label class="f"><b>${esc(l)}${h?`<small>${esc(h)}</small>`:''}</b>${tall?`<textarea data-f="${k}" placeholder="${esc(ph||'')}">${fv(k)}</textarea>`:`<input data-f="${k}" value="${fv(k)}" placeholder="${esc(ph||'')}">`}</label>`;
+function renderF(){
+  let h='';
+  if(cur==='perso'){h=`<div class="sheet"><h2>Fiche personnage</h2><p class="intro">Une fiche par personnage principal. Une fiche incomplète, c’est un personnage incomplet.</p><div class="chars">${Array.from({length:D.chars},(_,i)=>`<button type="button" class="b${i===ch?' r':''}" data-ch="${i}">${esc(D.f['p'+i+'_0']||'Personnage '+(i+1))}</button>`).join('')}${D.chars<6?'<button type="button" class="b" data-add="1">+ Personnage</button>':''}</div>${CHAR.map(([l,hh,t],k)=>fld('p'+ch+'_'+k,l,hh,t)).join('')}</div>`}
+  if(cur==='scenes'){h=`<div class="sheet"><h2>Grille de scène</h2><p class="intro">Chaque scène et sa fonction dramatique. Une scène sans fonction est une scène vide : coupe-la ou donne-lui un rôle.</p>${Array.from({length:D.scenes},(_,i)=>`<div class="scene"><h3>SCÈNE ${i+1}</h3>${fld('s'+i+'_t','Titre / action','',0)}<div class="row">${fld('s'+i+'_p','Perso(s)','',0)}${fld('s'+i+'_l','Lieu','',0)}<label class="f"><b>Fonction</b><select data-f="s${i}_f"><option value=""></option>${FUNCS.map(f=>`<option${D.f['s'+i+'_f']===f?' selected':''}>${esc(f)}</option>`).join('')}</select></label>${fld('s'+i+'_pg','Page','',0)}${fld('s'+i+'_a','Acte','',0)}</div></div>`).join('')}<div class="tools"><button type="button" class="b" data-more="1">+ Scène</button></div></div>`}
+  if(cur==='seq'){h=`<div class="sheet"><h2>Séquencier pilote</h2><p class="intro">8 séquences pour un pilote de 45 pages. Une case vide, c’est une zone à développer.</p>${SEQS.map(([t,p,d],i)=>`<div class="seq"><h3><i>${i+1}</i>${esc(t)} <small style="font:700 13px 'Courier Prime';color:var(--mut)">${p}</small></h3><p>${esc(d)}</p>${fld('q'+i,'Ta séquence','',1)}</div>`).join('')}</div>`}
+  if(cur==='pitch'){h=`<div class="sheet"><h2>Le pitch de ta série</h2><p class="intro">Les blocs à poser avant d’écrire ta bible (erreurs 5, 6 et 7).</p>${PITCH.map(([l,ph],i)=>fld('t'+i,l,'',1,ph)).join('')}</div>`}
+  $('#fiche').innerHTML=h+`<div class="tools"><button type="button" class="b r" id="copyF">Copier cette fiche</button></div>`;
 }
-document.getElementById('secs').addEventListener('click',ev=>{const b=ev.target.closest('.it');if(!b)return;const k=b.dataset.id;if(st[k])delete st[k];else st[k]=1;save();render()});
-document.getElementById('copy').addEventListener('click',async ev=>{
-  const todo=render();const txt='Mon plan de réécriture (Script Doctor Toolkit)\n'+todo.map((x,i)=>`${i+1}. ${x.t} (erreur ${x.e}, page ${ERRP[x.e]})`).join('\n');
-  const b=ev.currentTarget;try{await navigator.clipboard.writeText(txt);b.textContent='Plan copié ✓'}catch(e){b.textContent='Copie impossible ici'}
-  setTimeout(()=>b.textContent='Copier mon plan',1800)});
-const conf=document.getElementById('conf');
-document.getElementById('reset').addEventListener('click',()=>conf.classList.add('on'));
-document.getElementById('no').addEventListener('click',()=>conf.classList.remove('on'));
-document.getElementById('yes').addEventListener('click',()=>{st={};save();conf.classList.remove('on');render()});
-render();
+function ficheText(){
+  if(cur==='perso')return 'FICHE PERSONNAGE\n'+CHAR.map(([l],k)=>`${l} : ${D.f['p'+ch+'_'+k]||''}`).join('\n');
+  if(cur==='scenes')return 'GRILLE DE SCÈNE\n'+Array.from({length:D.scenes},(_,i)=>{const v=x=>D.f['s'+i+'_'+x]||'';return v('t')?`${i+1}. ${v('t')} | ${v('p')} | ${v('l')} | ${v('f')} | p.${v('pg')} | acte ${v('a')}`:''}).filter(Boolean).join('\n');
+  if(cur==='seq')return 'SÉQUENCIER PILOTE\n'+SEQS.map(([t],i)=>`${i+1}. ${t} : ${D.f['q'+i]||''}`).join('\n');
+  return 'PITCH DE SÉRIE\n'+PITCH.map(([l],i)=>`${l} : ${D.f['t'+i]||''}`).join('\n');
+}
+$('#fsub').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;cur=b.dataset.f;document.querySelectorAll('#fsub button').forEach(x=>x.classList.toggle('on',x===b));renderF()});
+$('#fiche').addEventListener('input',ev=>{const k=ev.target.dataset.f;if(!k)return;D.f[k]=ev.target.value;clearTimeout(tmr);tmr=setTimeout(save,300)});
+$('#fiche').addEventListener('change',ev=>{const k=ev.target.dataset.f;if(k){D.f[k]=ev.target.value;save()}});
+$('#fiche').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.ch!==undefined){ch=+b.dataset.ch;renderF()}else if(b.dataset.add){D.chars++;ch=D.chars-1;save();renderF()}else if(b.dataset.more){D.scenes++;save();renderF()}else if(b.id==='copyF'){copy(b,ficheText(),'Copier cette fiche')}});
+renderF();
 }
 </script>
 </body>
